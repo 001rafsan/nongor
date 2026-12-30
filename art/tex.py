@@ -38,11 +38,11 @@ def foam():
     n = 1024; w = [(noise(n, 5, s, 5, .55) - .5) * .13 for s in (1, 2)]; w2 = [(noise(n, 14, s, 5, .6) - .5) * .05 for s in (3, 4)]
     a = np.exp(-cells(n, 130, 5, w) * 7.5); b = np.exp(-cells(n, 900, 6, [w[0] + w2[0], w[1] + w2[1]]) * 5.); c = np.exp(-cells(n, 6000, 7, w2) * 3.2); br = noise(n, 6, 8, 6, .62)
     lace = np.clip(a * .62 + b * .42 + c * .16, 0, None) * (.55 + .75 * br); lace = (lace - lace.min()) / np.percentile(lace, 99.7); q = np.argsort(np.argsort(lace.ravel())).reshape(n, n) / n ** 2; lace = .5 * np.clip(lace, 0, 1) + .5 * q
-    save(np.stack([lace, .5 * noise(n, 9, 9, 6, .68) + .5 * (b * .5 + c * .5), noise(n, 4, 10, 6, .55)], 2) * 255, 'foam.webp', 90)
+    save(np.stack([lace, .5 * noise(n, 9, 9, 6, .68) + .5 * (b * .5 + c * .5), noise(n, 4, 10, 6, .55)], 2) * 255, 'foam.webp', 60)
 def grunge():
     n = 1024; a = noise(n, 4, 11, 7, .62); f = nd.gaussian_filter(np.random.default_rng(3).random((n, n)), .7, mode='wrap'); f = (f - f.min()) / (f.max() - f.min()); r = np.random.default_rng(5); s = np.zeros((n, n))
     for _ in range(420): x = r.integers(n); y = r.integers(n); L = int(r.uniform(40, 420)); wd = r.uniform(.6, 3.5); t = np.arange(L); yy = (y + t) % n; v = r.uniform(.3, 1) * (1 - t / L) ** 1.4; [np.maximum.at(s, (yy, (x + dx) % n), v * math.exp(-(dx / wd) ** 2)) for dx in range(-9, 10)]
-    save(np.stack([a, f, np.clip(s, 0, 1)], 2) * 255, 'grunge.webp', 88)
+    save(np.stack([a, f, np.clip(s, 0, 1)], 2) * 255, 'grunge.webp', 60)
 def wake():
     """Around the ship, 256 m wide and 768 m long, the bow 128 m from the top edge. R foam, G air under water, B height (0.5 = calm)."""
     W, HH = 512, 1536; m = 256 / W; x = (np.arange(W) + .5) * m - 128; y = 128 + 42 - 0 - (np.arange(HH) + .5) * .5; X, Y = np.meshgrid(x, y); ax = np.abs(X)
@@ -127,5 +127,5 @@ def ground():
             p = f'{SRC}/{n}_{k}.jpg'
             if not os.path.exists(p): urllib.request.urlretrieve(urllib.request.Request(f'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/{n}/{n}_{m}_2k.jpg', headers={'User-Agent': 'Mozilla/5.0'}).full_url, p) if False else open(p, 'wb').write(urllib.request.urlopen(urllib.request.Request(f'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/{n}/{n}_{m}_2k.jpg', headers={'User-Agent': 'Mozilla/5.0'})).read())
             T.append(np.asarray(Image.open(p).convert('RGB').resize((1024, 1024), Image.LANCZOS), np.float32))
-        save(T[0], f'{o}-color.webp', 84); save(np.stack([T[1][..., 0], T[1][..., 1], T[2][..., 0]], 2), f'{o}-normal.webp', 88)
+        save(T[0], f'{o}-color.webp', 68); save(np.stack([T[1][..., 0], T[1][..., 1], T[2][..., 0]], 2), f'{o}-normal.webp', 70)
 c = sys.argv[2]; {'sky': lambda: sky(sys.argv[3]), 'foam': foam, 'grunge': grunge, 'wake': wake, 'skin': skin, 'boxes': boxes, 'marks': marks, 'map': map_, 'ground': ground}[c]()

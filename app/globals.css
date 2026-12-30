@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "@fontsource-variable/mona-sans/wdth.css";
-@import "@fontsource-variable/anek-bangla/wdth.css";
+@import "@fontsource-variable/anek-bangla/wght.css";
 
+/* Only the word on the language switch, so that English pages need no Bangla font. */
+@font-face { font-family: "Bangla Word"; src: url("./fonts/bangla-word.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0980-09FF; font-display: swap; }
 :root {
   --navy: #0b2239; --deep: #071a2c; --paper: #fff; --mist: #edf1f4; --line: #cdd7df; --muted: #4a5d6e; --hot: #d8400e; --hot-2: #b93208; --yellow: #ffc629; --blue: #1b4fa0; --ok: #0d6b4a;
   --out: cubic-bezier(.16, 1, .3, 1); --pad: clamp(18px, 3.6vw, 56px); --r: 5px;
@@ -9,11 +11,11 @@
 @layer base {
   html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; background: var(--deep); }
   html.lenis { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; } .locked, .locked body { overflow: hidden; }
-  body { color: var(--navy); font-family: "Mona Sans Variable", "Anek Bangla Variable", "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { color: var(--navy); font-family: "Mona Sans Variable", "Bangla Word", "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   h1, h2, h3 { font-weight: 700; font-stretch: 116%; line-height: 1; letter-spacing: -.032em; text-wrap: balance; }
   h3 { font-stretch: 108%; letter-spacing: -.015em; line-height: 1.2; font-size: 1.2rem; }
   p { text-wrap: pretty; }
-  html[lang="bn"] body { font-size: 18px; line-height: 1.6; }
+  html[lang="bn"] body { font-family: "Mona Sans Variable", "Anek Bangla Variable", "Helvetica Neue", Arial, sans-serif; font-size: 18px; line-height: 1.6; }
   html[lang="bn"] :is(h1, h2, h3) { letter-spacing: -.01em; line-height: 1.22; font-stretch: 100%; }
   button, summary, label:has(input) { cursor: pointer; } button:disabled { cursor: not-allowed; opacity: .5; }
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; } :is([data-dark], .stage, .head:not(.head-paper), .side-view) :focus-visible { outline-color: var(--yellow); }
@@ -33,6 +35,8 @@ main { position: relative; z-index: 1; }
 .stage { position: relative; color: #fff; } .stage-flat { background: var(--still) center / cover fixed, var(--deep); }
 .stage-in { position: sticky; top: 0; height: 100svh; overflow: hidden; } .stage-one { height: 100%; }
 .part { position: absolute; will-change: opacity, transform; }
+/* On a slow line the page opens on a still picture, and the moving one fades in when it is ready (components/site/Doors.tsx). */
+html[data-wait] :is(main > .stage:first-child, main > .side:first-child .side-view)::before { content: ""; position: absolute; inset: 0 0 auto; height: 100svh; background: var(--still) center / cover, var(--deep); transition: opacity .9s; } html[data-wait="off"] :is(main > .stage:first-child, main > .side:first-child .side-view)::before { opacity: 0; }
 .shade { position: absolute; inset: 0; pointer-events: none; }
 
 /* ---- buttons */
