@@ -1,0 +1,2 @@
+/** The sign: an anchor. */
+export const Mark = ({ className }: { className?: string }) => <svg viewBox="0 0 48 48" className={className} fill="none" stroke="currentColor" strokeWidth="4.4" aria-hidden><circle cx="24" cy="9.6" r="5" /><path d="M24 14.6V43M14.5 20.5h19M7 29.5c1.6 8 8 13.300 17 13.500 9-.2 15.400-5.500 17-13.500" /><path d="M2.600 33.200 7.600 25l6 7.600M45.400 33.200 40.400 25l-6 7.600" fill="currentColor" stroke="none" /></svg>;
